@@ -38,5 +38,6 @@ js/icons.js        icon set + logo
 js/data.js         seed library, store, persistence, undo
 js/audio.js        procedural sample synth, waveforms, player, WAV export
 js/catalog.js      generated community sample catalog for Browse
+img/space.jpg      the night-sky backdrop (dark theme), painted by tools/make-space.html
 js/app.js          the interface
 ```

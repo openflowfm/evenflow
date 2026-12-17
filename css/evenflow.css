@@ -761,3 +761,33 @@ a.crumb { flex-shrink: 3; max-width: 180px; }
   .ftabs { flex-direction: row; }
   .ftab { min-width: 0; }
 }
+
+/* ---------- space backdrop (dark theme) ---------- */
+[data-theme='dark'] .app {
+  background:
+    linear-gradient(180deg, rgba(3, 4, 9, .22), rgba(3, 4, 9, .5)),
+    url('../img/space.jpg') center / cover no-repeat fixed,
+    var(--bg);
+}
+[data-theme='dark'] .main { background:
+  radial-gradient(900px 340px at 88% -120px, color-mix(in srgb, var(--accent-3) 16%, transparent), transparent 70%),
+  radial-gradient(800px 320px at 50% -170px, color-mix(in srgb, var(--accent-2) 24%, transparent), transparent 70%),
+  transparent; }
+[data-theme='dark'] .main::before { display: none; } /* the backdrop has its own stars */
+[data-theme='dark'] .sidebar { background: linear-gradient(180deg, color-mix(in srgb, #120f33 70%, transparent), color-mix(in srgb, var(--bg-2) 72%, transparent) 45%); backdrop-filter: blur(14px); }
+[data-theme='dark'] :is(.tile, .sug, .pack-hero, .br-search input, .search input, .seg, .btn.ghost, .chip, .fchip, .ftabs, .rf input, .rf select) { background-color: color-mix(in srgb, var(--panel) 80%, transparent); }
+[data-theme='dark'] :is(.tile, .sug, .pack-hero, .search input, .br-search input) { backdrop-filter: blur(8px); }
+[data-theme='dark'] .chip.on, [data-theme='dark'] .fchip.on { background-color: transparent; }
+[data-theme='dark'] :is(.lhead, .bhead) { background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(12px); }
+[data-theme='dark'] .row:hover, [data-theme='dark'] .brow:hover, [data-theme='dark'] .brow.focus { background: color-mix(in srgb, var(--panel) 78%, transparent); }
+[data-theme='dark'] .with-details .details { background: color-mix(in srgb, var(--bg-2) 72%, transparent); backdrop-filter: blur(14px); }
+.search-ico, .br-search > .i { z-index: 2; }
+[data-theme='dark'] :is(.brow, .row):not(:hover):not(.focus):not(.sel):not(.current) { background: color-mix(in srgb, var(--panel) 52%, transparent); }
+
+
+/* ---------- page title: wider, heavier serif ---------- */
+:root { --title: 'Fraunces', 'Iowan Old Style', Georgia, serif; }
+.crumb { font-family: var(--title); font-weight: 600; font-size: 31px; letter-spacing: .005em; font-variation-settings: 'opsz' 72; }
+a.crumb, .more-crumb { font-weight: 500; font-size: 22px; }
+.crumb.current, h1.crumb { font-size: 36px; line-height: 1.05; }
+@media (max-width: 860px) { .crumb.current, h1.crumb { font-size: 28px; } }
